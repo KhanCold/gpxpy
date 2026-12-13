@@ -75,7 +75,36 @@ For example, GPX 1.0 specified a `speed` attribute for every track point, but th
 
 ## GPX extensions
 
-gpx.py preserves GPX extensions. They are stored as [ElementTree](https://docs.python.org/2/library/xml.etree.elementtree.html#module-xml.etree.ElementTree) DOM objects. Extensions are part of GPX 1.1, and will be ignored when serializing a GPX object in a GPX 1.0 file.
+In GPX 1.1, use the `extensions` list on a waypoint, route point, or track
+point to add custom XML. Append the child element itself, not an
+`<extensions>` wrapper. For a new XML namespace, register a prefix and its
+URI on the GPX object's `nsmap`.
+
+```python
+from xml.etree.ElementTree import Element
+
+import gpxpy
+from gpxpy.gpx import GPX, GPXWaypoint
+
+gpx = GPX()
+uri = "https://example.com/gpx/extensions"
+gpx.nsmap["ex"] = uri
+
+waypoint = GPXWaypoint(latitude=52.0, longitude=5.0)
+rating = Element(f"{{{uri}}}rating")
+rating.text = "4"
+waypoint.extensions.append(rating)
+gpx.waypoints.append(waypoint)
+
+xml = gpx.to_xml(version="1.1")
+parsed = gpxpy.parse(xml)
+assert parsed.waypoints[0].extensions[0].tag == f"{{{uri}}}rating"
+assert parsed.waypoints[0].extensions[0].text == "4"
+```
+
+Parsed extensions are XML element objects. They are omitted when writing
+GPX 1.0. See the [waypoint extension example](examples/extension_write_example.py)
+for a complete document with multiple waypoints.
 
 ## XML parsing
 

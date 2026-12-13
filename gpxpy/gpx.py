@@ -230,7 +230,7 @@ class GPXWaypoint(mod_geo.Location):
         self.position_dilution = position_dilution
         self.age_of_dgps_data: Optional[float] = None
         self.dgps_id: Optional[int] = None
-        self.extensions: List[Any] = [] # TODO
+        self.extensions: List[Any] = []
 
     def __str__(self) -> str:
         return f'[wpt{{{self.name}}}:{self.latitude},{self.longitude}@{self.elevation}]'
@@ -311,7 +311,7 @@ class GPXRoutePoint(mod_geo.Location):
         self.age_of_dgps_data: Optional[float] = None
         self.dgps_id: Optional[int] = None
         self.link_type: Optional[str] = None
-        self.extensions: List[Any] = [] # TODO
+        self.extensions: List[Any] = []
 
     def __str__(self) -> str:
         return f'[rtept{{{self.name}}}:{self.latitude},{self.longitude}@{self.elevation}]'
